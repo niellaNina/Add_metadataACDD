@@ -12,7 +12,9 @@ def attrs_from_list(xds, meta_dict):
     #TODO: unit test and error handling (check type of the value to add)
 
     for key, value in meta_dict.items():
-
+        if value == '': # do not add empty attributes
+            continue
+        
         # check if attr already exist
         if hasattr(xds.attrs, key):
             # the attribute exists, check if value is the same
